@@ -279,7 +279,7 @@ Deal Products
 Promo Code Details — Get the products offered by an Amazon promo code.
 
 **Required:**
-- `promo_code` (string) Example: `AZDIA7AYE39P2`
+- `promo_code` (string) Example: `A3BJLF9CIZ1L1E`
 
 **Optional:**
 - `country` (string, default: US) — values: US, AU, BR, CA, CN, FR, DE, IN, IT, MX, NL, SG, ES, TR, AE, GB, JP, SA, PL, SE, BE, EG, ZA, IE
