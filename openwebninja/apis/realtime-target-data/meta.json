@@ -1,0 +1,11 @@
+{
+  "api_id": "realtime-target-data",
+  "portal_api_id": "realtime_target_data",
+  "rapidapi_host": "real-time-target-data.p.rapidapi.com",
+  "spec_url": "https://openwebninja.s3.us-east-1.amazonaws.com/portal/openapi/realtime_target_data.yaml",
+  "last_updated_yaml": "2026-12-03T14:37:47.000Z",
+  "update_interval_seconds": 86400,
+  "rapidapi_url": "https://rapidapi.com/letscrape-6bRBa3QguO5/api/real-time-target-data",
+  "openwebninja_url": "https://www.openwebninja.com/api/real-time-target-data",
+  "notes": "US only (target.com, prices in USD). /search and /products-by-category are page-number paginated (page 1-50, 24 products per page, sponsored listings excluded); products live at data.products[] with data.total_results. /product-reviews is page-number paginated (page 1-50, 20 reviews per page); reviews live at data.reviews[] with data.total_results. /product-details, /store-locator and /store-details are single calls. Products are keyed by TCIN (the number after A- in a target.com product URL); for a product sold in variants, its parent_tcin gives the reviews of every variant."
+}

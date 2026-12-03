@@ -1,0 +1,11 @@
+{
+  "api_id": "realtime-bestbuy-data",
+  "portal_api_id": "realtime_bestbuy_data",
+  "rapidapi_host": "real-time-best-buy-data.p.rapidapi.com",
+  "spec_url": "https://openwebninja.s3.us-east-1.amazonaws.com/portal/openapi/realtime_bestbuy_data.yaml",
+  "last_updated_yaml": "2026-12-03T14:37:45.000Z",
+  "update_interval_seconds": 86400,
+  "rapidapi_url": "https://rapidapi.com/letscrape-6bRBa3QguO5/api/real-time-best-buy-data",
+  "openwebninja_url": "https://www.openwebninja.com/api/real-time-best-buy-data",
+  "notes": "US only (bestbuy.com, prices in USD). /search is page-number paginated (page 1-100, 18 products per page, sponsored listings excluded); products live at data.products[] with data.total_results. /product-reviews is page-number paginated (20 reviews per page); reviews are the data[] array itself. /similar-products and /trending-products return data[] in one call. /product-details is a single call. Products are keyed by SKU (product_id, the number after /sku/ in a bestbuy.com product URL)."
+}

@@ -1,0 +1,11 @@
+{
+  "api_id": "realtime-tripadvisor-data",
+  "portal_api_id": "realtime_tripadvisor_data",
+  "rapidapi_host": "real-time-tripadvisor-data.p.rapidapi.com",
+  "spec_url": "https://openwebninja.s3.us-east-1.amazonaws.com/portal/openapi/realtime_tripadvisor_data.yaml",
+  "last_updated_yaml": "2026-12-03T14:56:25.000Z",
+  "update_interval_seconds": 86400,
+  "rapidapi_url": "https://rapidapi.com/letscrape-6bRBa3QguO5/api/real-time-tripadvisor-data",
+  "openwebninja_url": "https://www.openwebninja.com/api/real-time-tripadvisor-data",
+  "notes": "Two ids: a city or region has a geo_id (the location_id of a type=geo result of /location-search, or the number after -g in a Tripadvisor URL), taken by /hotels-search, /restaurants-search and /attractions-search; a hotel, restaurant or attraction has a location_id (the number after -d in a Tripadvisor URL), taken by /location-details, /location-photos and /location-reviews. Every list endpoint is page-number paginated and returns the data[] array itself: /location-search 10 per page (page 1-101), /hotels-search, /restaurants-search (page 1-333) and /attractions-search 30 per page, /location-photos 50 per page (page 1 also starts with the main photo), /location-reviews 20 per page, newest first. Sponsored listings are left out. Hotel prices are per night with fees, in USD, for Tripadvisor's default stay."
+}

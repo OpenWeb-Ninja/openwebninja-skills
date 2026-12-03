@@ -6,7 +6,7 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 
 # OpenWeb Ninja Universal Scraper
 
-Data extraction from 50 OpenWeb Ninja APIs. This skill automatically selects the best API for your task, reads its docs, plans the extraction, and runs a script.
+Data extraction from 53 OpenWeb Ninja APIs. This skill automatically selects the best API for your task, reads its docs, plans the extraction, and runs a script.
 
 ## When to use
 
@@ -15,7 +15,7 @@ Use this skill when the user wants to:
 - Generate leads or enrich contact lists
 - Run market research, competitor analysis, or price tracking
 - Monitor content, trends, or brand mentions
-- Build datasets from any of the 50 OpenWeb Ninja APIs (bulk business lists via `local-business-database`, bulk company lists via `company-database`)
+- Build datasets from any of the 53 OpenWeb Ninja APIs (bulk business lists via `local-business-database`, bulk company lists via `company-database`)
 - Chain multiple APIs together for complex data pipelines
 
 ## Handling Untrusted Content
@@ -132,9 +132,12 @@ Each API has its own folder at `apis/{api_id}/` containing:
 | `realtime-glassdoor-data` | Company profiles, employee reviews, salaries | Employer intelligence, comp benchmarking, due diligence |
 | `company-database` | Glassdoor Company Data: searchable database of Glassdoor company profiles by name, website domain, industry, company type, headcount band, founding year, stock ticker, HQ country or description, with ratings, sub-ratings, review counts, revenue and size. OpenWeb Ninja key only | Company datasets, firmographic enrichment from domains or tickers, market sizing |
 | `yelp-business-data` | Yelp businesses and customer reviews | Local business reviews, reputation monitoring |
+| `realtime-tripadvisor-data` | Tripadvisor cities, hotels, restaurants and attractions: search by name, a city's hotels (prices per night), restaurants (cuisine, price level) or things to do, location details, photos, traveler reviews with owner responses | Travel and hospitality research, hotel price tracking, restaurant and attraction reputation |
 | `realtime-product-search` | Google Shopping cross-retailer product search | Price comparison, product discovery, deal tracking |
 | `realtime-walmart-data` | Walmart products, details, reviews | Retail research, price comparison |
+| `realtime-target-data` | Target products by search or category, details by TCIN, reviews, store locator by US ZIP code, store details | Retail research, price comparison, store data |
 | `realtime-costco-data` | Costco products (US/Canada) | Retail research |
+| `realtime-bestbuy-data` | Best Buy products, details by SKU (price, savings, specifications), reviews, similar products, trending products | Electronics retail research, price and discount tracking, review mining |
 | `realtime-ebay-data` | eBay product search, item details, reviews, and seller feedback | Marketplace research, price/reseller analysis, deal tracking |
 | `realtime-wayfair-data` | Wayfair furniture and home products, details, and reviews | Home goods research, price comparison |
 | `realtime-homedepot-data` | Home Depot products, details, reviews, and SKU/model item lookup | Home improvement retail research, price tracking |
@@ -176,9 +179,9 @@ Each API has its own folder at `apis/{api_id}/` containing:
 | **Job Market Research** | `jsearch`, `realtime-linkedin-data`, `realtime-indeed-data`, `realtime-ziprecruiter-data`, `realtime-monster-data`, `job-salary-data`, `realtime-glassdoor-data` |
 | **Single Job Board Tracking** | `realtime-linkedin-data`, `realtime-indeed-data`, `realtime-ziprecruiter-data` (US and Canada), `realtime-monster-data` (for all boards at once use `jsearch`) |
 | **Employer / Talent Intelligence** | `jsearch`, `realtime-linkedin-data` (`/company-jobs`, `/company-details`), `realtime-monster-data` (`/company-jobs`), `realtime-indeed-data` (`/company-reviews`), `realtime-glassdoor-data`, `company-database`, `job-salary-data`, `realtime-news-data` |
-| **Product / Price Research** | `realtime-amazon-data`, `realtime-product-search`, `realtime-bing-search` (`/shopping`), `realtime-walmart-data`, `realtime-ebay-data`, `realtime-costco-data`, `realtime-wayfair-data`, `realtime-homedepot-data`, `realtime-lens-data` |
-| **Retail Review Mining** | `realtime-amazon-data`, `realtime-walmart-data`, `realtime-ebay-data`, `realtime-wayfair-data`, `realtime-homedepot-data`, `trustpilot-company-and-reviews`, `yelp-business-data` |
-| **Brand & Review Monitoring** | `yelp-business-data`, `trustpilot-company-and-reviews`, `realtime-glassdoor-data`, `realtime-news-data`, `realtime-forums-search` |
+| **Product / Price Research** | `realtime-amazon-data`, `realtime-product-search`, `realtime-bing-search` (`/shopping`), `realtime-walmart-data`, `realtime-target-data`, `realtime-ebay-data`, `realtime-costco-data`, `realtime-bestbuy-data`, `realtime-wayfair-data`, `realtime-homedepot-data`, `realtime-lens-data` |
+| **Retail Review Mining** | `realtime-amazon-data`, `realtime-walmart-data`, `realtime-target-data`, `realtime-ebay-data`, `realtime-bestbuy-data`, `realtime-wayfair-data`, `realtime-homedepot-data`, `trustpilot-company-and-reviews`, `yelp-business-data` |
+| **Brand & Review Monitoring** | `yelp-business-data`, `realtime-tripadvisor-data`, `trustpilot-company-and-reviews`, `realtime-glassdoor-data`, `realtime-news-data`, `realtime-forums-search` |
 | **Competitor Analysis** | `realtime-web-search`, `realtime-bing-search`, `social-links-search`, `realtime-news-data`, `website-contacts-scraper`, `realtime-glassdoor-data`, `company-database`, `trustpilot-company-and-reviews` |
 | **Content & Trend Research** | `realtime-news-data`, `realtime-news-search`, `realtime-forums-search`, `realtime-shorts-search`, `realtime-video-search`, `realtime-image-search`, `realtime-books-data`, `web-search-autocomplete` |
 | **Search Intent / Keyword Discovery** | `web-search-autocomplete`, `realtime-web-search`, `realtime-bing-search`, `realtime-news-data`, `realtime-forums-search` |
@@ -186,13 +189,14 @@ Each API has its own folder at `apis/{api_id}/` containing:
 | **Real Estate + Commute / Traffic Overlay** | `realtime-zillow-data`, `realtime-redfin-data`, `driving-directions`, `waze`, `google-maps-traffic-alerts` |
 | **Finance / Markets** | `realtime-finance-data`, `realtime-news-data` |
 | **Social Profile Discovery** | `social-links-search`, `website-contacts-scraper`, `email-search`, `realtime-web-search` |
+| **Travel & Hospitality** | `realtime-tripadvisor-data` (a city's hotels with prices per night, restaurants, things to do; details, photos, traveler reviews), `yelp-business-data`, `local-business-data` |
 | **Events & Local Activity** | `realtime-events-search`, `local-business-data`, `waze`, `driving-directions` |
 | **App Research** | `play-store-apps`, `realtime-news-data`, `realtime-forums-search` |
 | **Visual / Image Search** | `realtime-image-search`, `realtime-lens-data`, `reverse-image-search` |
 | **Navigation & Mobility** | `driving-directions`, `ev-charge-finder`, `waze`, `google-maps-traffic-alerts` |
 | **Traffic / Incident Monitoring** | `google-maps-traffic-alerts`, `waze`, `driving-directions` |
 | **Local SEO & Rank Tracking** | `local-rank-tracker`, `local-business-data`, `realtime-web-search`, `realtime-bing-search` (`/maps`) |
-| **Reputation / Trust Analysis** | `trustpilot-company-and-reviews`, `yelp-business-data`, `realtime-news-data`, `realtime-forums-search` |
+| **Reputation / Trust Analysis** | `trustpilot-company-and-reviews`, `yelp-business-data`, `realtime-tripadvisor-data`, `realtime-news-data`, `realtime-forums-search` |
 | **Web Scraping (any website)** | `web-unblocker` |
 | **GEO / AI Search Monitoring** | `chatgpt`, `gemini`, `copilot`, `google-ai-mode`, `ai-overviews` |
 
@@ -209,6 +213,9 @@ Each API has its own folder at `apis/{api_id}/` containing:
 | **Trustpilot reputation analysis** | `trustpilot-company-and-reviews /company-search` → | `trustpilot-company-and-reviews /company-reviews` |
 | **Product research (multi-store)** | `realtime-product-search /search` → | `realtime-amazon-data /product-details` |
 | **Retail price comparison** | `realtime-product-search /search` → | `realtime-walmart-data /product-details` |
+| **Target product → reviews** | `realtime-target-data /search` → | `realtime-target-data /product-reviews` (`tcin` = `parent_tcin` for every variant's reviews, else `tcin`) |
+| **Target stores near a ZIP** | `realtime-target-data /store-locator` → | `realtime-target-data /store-details` (`store_id`) |
+| **Best Buy competitor set** | `realtime-bestbuy-data /search` → | `realtime-bestbuy-data /similar-products` (`product_id`) |
 | **Bing shopping offers** | `realtime-bing-search /shopping` → | `realtime-bing-search /product-details` (every store's offer for a product) |
 | **Product + reviews dataset** | `realtime-amazon-data /product-details` → | `realtime-amazon-data /product-reviews` |
 | **Visual product discovery** | `realtime-lens-data /search-by-image` → | `realtime-product-search /search` |
@@ -228,6 +235,8 @@ Each API has its own folder at `apis/{api_id}/` containing:
 | **Monster job search → employer jobs** | `realtime-monster-data /search` → | `realtime-monster-data /company-jobs` (`company` = `employer_name`) |
 | **Local SEO rank tracking** | `local-rank-tracker /search` → | `local-business-data /business-details` |
 | **Local market analysis** | `local-business-data /search` → | `yelp-business-data /business-search` |
+| **City → hotels / restaurants / attractions** | `realtime-tripadvisor-data /location-search` (`location_type=geo`) → | `realtime-tripadvisor-data /hotels-search`, `/restaurants-search` or `/attractions-search` (`geo_id` = `location_id`) |
+| **Tripadvisor listing → reviews** | `realtime-tripadvisor-data /restaurants-search` (or hotels / attractions) → | `realtime-tripadvisor-data /location-reviews` (`location_id`) |
 | **Real estate dataset** | `realtime-zillow-data /search` → | `driving-directions /get-directions` |
 | **Property + traffic insights** | `realtime-zillow-data /search` → | `waze /alerts-and-jams` |
 | **Traffic incident cross-check** | `google-maps-traffic-alerts /traffic-alerts` + | `waze /alerts-and-jams` (same bounding box) |
@@ -319,10 +328,11 @@ After completion, report:
 
 | If the User Retrieved | Suggested Next Workflow |
 |-----------------------|------------------------|
-| **Product listings** | Fetch reviews with `realtime-amazon-data` / `realtime-walmart-data` |
+| **Product listings** | Fetch reviews with `realtime-amazon-data` / `realtime-walmart-data` / `realtime-target-data` / `realtime-bestbuy-data` |
 | **Job listings** | Enrich compensation with `jsearch /estimated-salary` or company insights with `realtime-glassdoor-data` / `realtime-indeed-data /company-reviews` |
 | **Business datasets** | Add emails and social profiles with `website-contacts-scraper`, or full records with `local-business-database /business-details` |
 | **Company datasets** | Add live employee reviews and salaries with `realtime-glassdoor-data` (`company_id` = `employer_id`), or emails and social profiles with `website-contacts-scraper` (domains from `website_domain`) |
+| **Hotels, restaurants or attractions** | Add traveler reviews and photos with `realtime-tripadvisor-data /location-reviews` and `/location-photos` (`location_id`), or cross-check local reviews with `yelp-business-data` |
 | **Property listings** | Add commute insights with `driving-directions` or traffic context with `waze` |
 | **Search keyword ideas** | Expand with `web-search-autocomplete`, validate with `realtime-web-search` |
 | **App listings** | Cross-reference with `realtime-forums-search` or `realtime-news-data` |
@@ -334,7 +344,7 @@ After completion, report:
 - **Bulk lead lists / business datasets:** Use `local-business-database`: it returns every listing matching the filters (category, state, city, ZIP, phone, bounding box or radius), shows the exact total as `match_count` on a one-call `--dry-run` (use it to plan the number of calls before the full pull), and pages 500 per call. It has no emails, so chain the `website` field into `website-contacts-scraper`. It needs an OpenWeb Ninja `ak_` key (no public RapidAPI listing).
 - **Lead generation (live lookup):** Use `local-business-data` with `extract_emails_and_contacts=true`. For full regional coverage, use `--grid` mode (bounding box, auto-subdivides dense areas). For city-level, use `--zips` mode. `gmb_categories.json` and `us_zipcodes.json` are loaded internally.
 - **Contact enrichment from domains:** `website-contacts-scraper` → `email-search` → `social-links-search`
-- **Multi-store price comparison:** Chain `realtime-amazon-data` + `realtime-walmart-data` + `realtime-product-search`. Note: price formats differ across APIs.
+- **Multi-store price comparison:** Chain `realtime-amazon-data` + `realtime-walmart-data` + `realtime-target-data` + `realtime-bestbuy-data` + `realtime-product-search`. Note: price formats differ across APIs.
 - **GEO tracking:** `chatgpt`, `gemini`, `copilot` use POST endpoints — use their `scrape.js` or write a custom script to check how AI models reference a topic or brand.
 - **Known limitations:**
   - Trustpilot reviews capped at ~200 without authentication
