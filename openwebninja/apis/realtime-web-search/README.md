@@ -70,7 +70,7 @@ AI Mode
 
 **Pagination:** none
 **Response path:** `data`
-**Key fields:** reply_parts (type, text, ordered, list, images), reference_links (title, link, snippet, source, favicon, date), session_token
+**Key fields:** reply_parts (type, text, ordered, list, images), reference_links (title, link, snippet, source, favicon, date), ads (type: text, shopping or local; title, link, advertiser, price, rating, sitelinks, position, rank; [] when the answer has no ads), session_token
 
 ---
 

@@ -25,7 +25,7 @@ AI Mode — Send a prompt/query and get structured results and reference links f
 
 **Pagination:** none
 **Response path:** `data`
-**Key fields:** reply_parts (type, text, ordered, list: title, text, sub_items; images), reference_links (title, link, snippet, source, favicon, date), session_token, raw_html (when return_raw_html=true)
+**Key fields:** reply_parts (type, text, ordered, list: title, text, sub_items; images), reference_links (title, link, snippet, source, favicon, date), ads (type: text, shopping or local; title, link, snippet, displayed_link, domain, advertiser, price, original_price, merchant, thumbnail, rating, reviews, phone_number, sitelinks, position, rank; [] when the answer has no ads), session_token, raw_html (when return_raw_html=true)
 
 ---
 
@@ -48,7 +48,7 @@ AI Mode — POST variant of the AI Mode endpoint: the same parameters in a JSON 
 
 **Pagination:** none
 **Response path:** `data`
-**Key fields:** reply_parts, reference_links, session_token, raw_html (when return_raw_html=true)
+**Key fields:** reply_parts, reference_links, ads, session_token, raw_html (when return_raw_html=true)
 
 ## Usage
 
