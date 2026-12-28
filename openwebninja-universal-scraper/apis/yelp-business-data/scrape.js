@@ -20,9 +20,10 @@ Optional:
   --count         Max results (default: 100)
   --format        json | csv (default: json)
   --output        Output file path (auto-generated if omitted)
-  --sort-by       Search sort: RECOMMENDED, HIGHEST_RATED, REVIEW_COUNT (for /business-search; currently ignored by the API)
+  --sort-by       Search sort: RECOMMENDED, HIGHEST_RATED, REVIEW_COUNT (for /business-search; REVIEW_COUNT is ignored by the API)
   --sort          Review sort: BEST_MATCH, NEWEST, OLDEST, HIGHEST_RATED, LOWEST_RATED, ELITES
-  --price-range   Price filter (for /business-search; currently ignored by the API)
+  --price-range   Price filter: comma separated $, $$, $$$, $$$$ (for /business-search)
+  --categories    Yelp category aliases, comma separated, e.g. sushi (for /business-search)
   --yelp-domain   Yelp domain (default: yelp.com)
   --language      Review language (default: en)
   --dry-run       Fetch first page only, print to console
@@ -96,6 +97,7 @@ async function main() {
     const params = { query: args.query, location: args.location, yelp_domain: yelpDomain };
     if (args.sortBy) params.sort_by = args.sortBy;
     if (args.priceRange) params.price_range = args.priceRange;
+    if (args.categories) params.categories = args.categories;
 
     const { results, totalCallsMade } = await fetchAll({
         host, endpoint: '/business-search', params, apiKey, count,

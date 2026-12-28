@@ -10,16 +10,17 @@
 ## Endpoints
 
 ### GET /business-search
-Business Search — Search for Yelp businesses by query / keyword and location. Returns Yelp's search results 10 businesses per page; use the start parameter to page through them (0, 10, 20, ...). Yelp returns up to the first 230 results of a search.
+Business Search — Search for Yelp businesses by query / keyword and location. Returns Yelp's search results 10 businesses per page, in Yelp's order; use the start parameter to page through them (0, 10, 20, ...). Results can be sorted (sort_by) and filtered by price range (price_range) and category (categories).
 
 **Required:**
 - `query` (string)
 - `location` (string) Example: `San Francisco, CA, USA`
 
 **Optional:**
-- `sort_by` (string, default: RECOMMENDED) — values: RECOMMENDED, HIGHEST_RATED, REVIEW_COUNT. **Currently not supported:** the parameter is accepted but ignored; results come in Yelp's default (recommended) order.
+- `sort_by` (string, default: RECOMMENDED) — values: RECOMMENDED, HIGHEST_RATED, REVIEW_COUNT. HIGHEST_RATED sorts by rating. **Currently not supported:** REVIEW_COUNT is accepted but ignored; Yelp answers its default (recommended) order for it.
 - `start` (integer, default: 0) Example: `0`
-- `price_range` (string) — comma delimited list of $, $$, $$$, $$$$. **Currently not supported:** the parameter is accepted but ignored; results are not filtered by price range.
+- `price_range` (string) — comma delimited list of $, $$, $$$, $$$$.
+- `categories` (string) — comma delimited list of Yelp category aliases (the alias field of a business category). Example: `sushi`
 - `yelp_domain` (string, default: yelp.com) — values: yelp.com, yelp.com.au, yelp.co.nz, ms.yelp.my, yelp.cz, yelp.dk, yelp.de, yelp.at, de.yelp.ch, en.yelp.be, yelp.ca, en.yelp.com.hk, en.yelp.my, en.yelp.com.ph, yelp.ie, yelp.com.sg, en.yelp.ch, yelp.co.uk, yelp.com.ar, yelp.cl, yelp.es, yelp.com.mx, fil.yelp.com.ph, yelp.fr, fr.yelp.ca, fr.yelp.ch, fr.yelp.be, yelp.no, yelp.pl, yelp.pot, yelp.com.br, fi.yelp.fi, sv.yelp.fi, yelp.se, yelp.com.tr, yelp.co.jp, zh.yelp.com.hk, yelp.com.tw
 
 **Pagination:** offset (param: `start`)
