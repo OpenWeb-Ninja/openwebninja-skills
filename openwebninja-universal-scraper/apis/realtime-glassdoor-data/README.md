@@ -154,6 +154,21 @@ Job Search — Search for jobs with various filters and options as available on 
 
 ---
 
+### GET /job-details
+Job Details — Get the full details of a job by its job id, including the full job description (plain text and HTML), salary, skills, location, and company details.
+
+**Required:**
+- `job_id` (string) — The Glassdoor job id, as returned by Job Search and Company Jobs. A Glassdoor job URL is also accepted. Example: `1010352325150`
+
+**Optional:**
+- `domain` (string, default: www.glassdoor.com) — values: www.glassdoor.com, www.glassdoor.co.uk, www.glassdoor.com.ar, www.glassdoor.com.au, www.glassdoor.be, www.glassdoor.be, www.glassdoor.com.br, www.glassdoor.ca, www.glassdoor.ca, www.glassdoor.de, www.glassdoor.es, www.glassdoor.fr, www.glassdoor.com.hk, www.glassdoor.co.in, www.glassdoor.ie, www.glassdoor.it, www.glassdoor.com.mx, www.glassdoor.nl, www.glassdoor.co.nz, www.glassdoor.at, de.glassdoor.ch, www.glassdoor.sg, fr.glassdoor.ch
+
+**Pagination:** none
+**Response path:** `data`
+**Key fields:** job_id, job_title, job_description, job_description_html, job_link, is_expired, posted_date, age_in_days, easy_apply, is_sponsored, is_sponsored_employer, job_types, remote_work_types, normalized_job_title, skills, education, salary_currency, salary_period, salary_min, salary_median, salary_max, salary_source, location_name, location_id, location_type, city, state, country, postal_code, address, latitude, longitude, company_id, company_name, company_logo, rating, company_link, company_website, company_size, company_revenue, company_type, company_industry, company_sector, company_headquarters, company_year_founded, company_ceo
+
+---
+
 ### GET /salary-estimation
 Salary Estimate — Get salary estimates by job title and location.
 
